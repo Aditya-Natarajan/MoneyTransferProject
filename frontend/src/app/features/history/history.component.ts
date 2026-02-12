@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AccountService } from '../../services/account.service';
 import { AuthService } from '../../services/auth.service';
@@ -19,7 +19,8 @@ export class HistoryComponent implements OnInit {
     constructor(
         private accountService: AccountService,
         private authService: AuthService,
-        private router: Router
+        private router: Router,
+        private cdr: ChangeDetectorRef
     ) { }
 
     ngOnInit(): void {
@@ -34,13 +35,16 @@ export class HistoryComponent implements OnInit {
                     this.allTransactions = data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
                     this.filteredTransactions = this.allTransactions;
                     this.isLoading = false;
+                    this.cdr.markForCheck();
                 },
                 error: () => {
                     this.isLoading = false;
+                    this.cdr.markForCheck();
                 }
             });
         }
         this.isLoading = false;
+        this.cdr.markForCheck();
     }
 
     onTabChange(event: MatTabChangeEvent): void {
@@ -56,6 +60,7 @@ export class HistoryComponent implements OnInit {
                 this.filteredTransactions = this.allTransactions.filter(t => t.type === TransactionType.CREDIT);
                 break;
         }
+        this.cdr.markForCheck();
     }
 
     goBack(): void {

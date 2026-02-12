@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
@@ -21,29 +21,24 @@ export class DashboardComponent implements OnInit, OnDestroy {
   accountTypeOptions: string[] = ['SAVINGS', 'CURRENT'];
   showAddAccountForm = false;
   isCreatingAccount = false;
-  // balance stream is converted to an animated UI value to keep
-  // business data intact while providing a richer visual.
+
   animatedBalance = 0;
   isBalanceLoaded = false;
   showBalance = true;
   lastLogin = localStorage.getItem('lastLogin') || 'Jan 31, 10:42 PM';
-  // Totals computed from transactions
+
   totalSent = 0;
   totalReceived = 0;
-  thisMonth = 0; // net (received - sent) for current month
+  thisMonth = 0;
 
-  // UI-facing animated stats
   displayTotalSent = 0;
   displayTotalReceived = 0;
   displayThisMonth = 0;
 
-  // Simple UI loading flags (no additional API calls)
   isActionsLoading = false;
   isStatsLoading = true;
   hasTransactions = false;
 
-  // Mocked unread count for notification bell – logic unchanged,
-  // just surfaced as a property for animation/styling.
   unreadCount = 3;
   currentUserId: number | null = null;
   currentHolderName = 'User';
@@ -53,7 +48,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private accountService: AccountService,
     private router: Router,
     private fb: FormBuilder,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private cdr: ChangeDetectorRef   // ✅ Added
   ) {
     this.addAccountForm = this.fb.group({
       accountType: ['SAVINGS', Validators.required]
@@ -92,9 +88,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
           next: ({ balance, transactions }) => {
             if (balance && balance.balances && balance.balances.length > 0) {
               const firstAccountBalance = balance.balances[0];
-              this.animatedBalance = firstAccountBalance;
-              this.animateValue((v) => (this.animatedBalance = v), 0, firstAccountBalance);
+
+              // animate balance
+              this.animateValue(
+                (v) => (this.animatedBalance = v),
+                0,
+                firstAccountBalance
+              );
             }
+
             this.isBalanceLoaded = true;
 
             this.hasTransactions = !!transactions && transactions.length > 0;
@@ -120,7 +122,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     let monthNet = 0;
 
     transactions.forEach(t => {
-      // Only count successful transactions
       if (t.transactionStatus !== TransactionStatus.SUCCESS) return;
 
       if (t.type === TransactionType.DEBIT) {
@@ -131,7 +132,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
       const d = new Date(t.date);
       if (d.getFullYear() === currentYear && d.getMonth() === currentMonth) {
-        // for month net, treat credits as positive and debits as negative
         monthNet += (t.type === TransactionType.CREDIT ? t.amount : -t.amount);
       }
     });
@@ -140,7 +140,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.totalReceived = received;
     this.thisMonth = monthNet;
 
-    // Animate UI-facing numbers while keeping the raw totals
     this.animateValue((v) => (this.displayTotalSent = v), 0, this.totalSent);
     this.animateValue((v) => (this.displayTotalReceived = v), 0, this.totalReceived);
     this.animateValue((v) => (this.displayThisMonth = v), 0, this.thisMonth);
@@ -157,7 +156,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.showBalance = !this.showBalance;
   }
 
-  // Simple count-up animation utility used for balances and stats.
+  // ✅ FIXED animation method
   private animateValue(
     setter: (value: number) => void,
     start: number,
@@ -169,15 +168,18 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
     if (duration <= 0 || range === 0) {
       setter(end);
+      this.cdr.detectChanges();  // ensure UI updates
       return;
     }
 
     const step = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
       const current = start + range * eased;
+
       setter(Number(current.toFixed(2)));
+      this.cdr.detectChanges();   // ✅ critical fix
 
       if (progress < 1) {
         requestAnimationFrame(step);
@@ -189,9 +191,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   copyAccountNumber(acc?: string) {
     if (!acc) return;
-    try { navigator.clipboard.writeText(acc); } catch (e) { /* ignore */ }
-    // show a small toast
-    try { const snack = (window as any).ng?.getInjector?.() } catch { }
+    try { navigator.clipboard.writeText(acc); } catch (e) {}
   }
 
   toggleAddAccountForm(): void {
@@ -216,6 +216,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
 
     this.isCreatingAccount = true;
+
     const payload = {
       accountHolderName: this.currentHolderName || 'User',
       accountType: this.addAccountForm.value.accountType,
