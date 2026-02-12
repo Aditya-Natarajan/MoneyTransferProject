@@ -184,6 +184,46 @@
   font-size: 0.85rem;
   margin-top: 6px;
 }
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-green-light {
+  background: #dcfce7;
+}
+
+.bg-orange-light {
+  background: #ffedd5;
+}
+
+.bg-blue-light {
+  background: #dbeafe;
+}
+
+.bg-purple-light {
+  background: #ede9fe;
+}
+
+.icon-green {
+  color: #15803d;
+}
+
+.icon-orange {
+  color: #c2410c;
+}
+
+.icon-blue {
+  color: #1d4ed8;
+}
+
+.icon-purple {
+  color: #6d28d9;
+}
 
 .action-item::after {
   content: '';
@@ -208,6 +248,53 @@
 
 .action-item:hover::after {
   opacity: 1;
+}
+
+.add-account-card {
+  margin-top: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.add-account-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.add-account-header h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.add-account-header p {
+  margin: 4px 0 0 0;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.add-account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-type-field {
+  width: 100%;
+}
+
+.add-account-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.add-account-actions .mat-mdc-progress-spinner {
+  margin: 0 6px;
 }
 
 .skeleton-card {
@@ -304,4 +391,3 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-

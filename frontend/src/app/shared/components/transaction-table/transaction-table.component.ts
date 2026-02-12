@@ -51,7 +51,7 @@ import { Transaction, TransactionType } from '../../../core/models/transaction.m
       <ng-container matColumnDef="status">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
         <td mat-cell *matCellDef="let transaction">
-          <span class="status-badge" [class.success]="transaction.transactionStatus === 'SUCCESS'" [class.failed]="transaction.status === 'FAILED'">
+          <span class="status-badge" [class.success]="transaction.transactionStatus === 'SUCCESS'" [class.failed]="transaction.transactionStatus === 'FAILED'">
             {{transaction.transactionStatus}}
           </span>
         </td>

@@ -107,27 +107,29 @@ public class TransactionServiceImpl implements TransactionService {
     }
 
     @Override
-    public List<TransactionsDto> getTransactions(Long accountNumber)
-    throws AccountNotFoundException{
-        List<Transaction> txns = transactionRepo.findAllByFromAccountOrToAccount(accountNumber,accountNumber);
+    public List<TransactionsDto> getTransactions(Long accountNumber) throws AccountNotFoundException {
+        List<Transaction> txns = transactionRepo.findAllByFromAccountOrToAccount(accountNumber, accountNumber);
+        
+        // Collect all unique account IDs involved to fetch names in one go
+        java.util.Set<Long> otherAccountIds = new java.util.HashSet<>();
+        for (Transaction txn : txns) {
+            otherAccountIds.add(Objects.equals(txn.getFromAccount(), accountNumber) ? txn.getToAccount() : txn.getFromAccount());
+        }
+
+        // Fetch all names in a single batch
+        List<Account> otherAccounts = accountRepo.findAllById(otherAccountIds);
+        java.util.Map<Long, String> nameMap = new java.util.HashMap<>();
+        for (Account acc : otherAccounts) {
+            nameMap.put(acc.getAccountId(), acc.getAccountHolderName());
+        }
+
         List<TransactionsDto> transactions = new ArrayList<>();
-        for (Transaction txn: txns
-             ) {
-            // add name of person and type of transaction
-
+        for (Transaction txn : txns) {
             TransactionsDto tdto = new TransactionsDto();
+            Long otherNumber = Objects.equals(txn.getFromAccount(), accountNumber) ? txn.getToAccount() : txn.getFromAccount();
+            String type = Objects.equals(txn.getFromAccount(), accountNumber) ? TransactionType.DEBIT.toString() : TransactionType.CREDIT.toString();
 
-            Long otherNumber;
-            String type;
-            if(Objects.equals(txn.getFromAccount(), accountNumber)){
-                otherNumber = txn.getToAccount();
-                type = TransactionType.DEBIT.toString();
-            }
-            else{
-                otherNumber = txn.getFromAccount();
-                type = TransactionType.CREDIT.toString();
-            }
-            tdto.setOtherAccountName(accountRepo.findById(otherNumber).get().getAccountHolderName());
+            tdto.setOtherAccountName(nameMap.getOrDefault(otherNumber, "Unknown Account"));
             tdto.setTransactionId(txn.getTransactionId());
             tdto.setTransactionStatus(txn.getTransactionStatus());
             tdto.setAmount(txn.getAmount());

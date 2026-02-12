@@ -1522,3 +1522,361 @@
 2026-02-11 12:04:04 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-02-11 12:04:04 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
 2026-02-11 12:04:04 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-02-12 09:54:47 INFO  [main] com.training.MainServerApp - Starting MainServerApp using Java 17.0.8 with PID 8792 (C:\MoneyTransferSystem\Backend\backend\target\classes started by labuser in C:\MoneyTransferSystem\Backend)
+2026-02-12 09:54:47 INFO  [main] com.training.MainServerApp - No active profile set, falling back to 1 default profile: "default"
+2026-02-12 09:54:48 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-02-12 09:54:49 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-12 09:54:49 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 142 ms. Found 3 JPA repository interfaces.
+2026-02-12 09:54:52 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-02-12 09:54:52 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-02-12 09:54:52 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-12 09:54:52 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-12 09:54:52 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 5248 ms
+2026-02-12 09:54:53 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-12 09:54:53 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-12 09:54:54 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-12 09:54:54 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-12 09:54:56 WARN  [main] org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 1045, SQLState: 28000
+2026-02-12 09:54:56 WARN  [main] org.hibernate.orm.jdbc.error - Access denied for user 'root'@'localhost' (using password: YES)
+2026-02-12 09:54:56 WARN  [main] org.hibernate.orm.jdbc - HHH100046: Could not obtain connection to query JDBC database metadata
+org.hibernate.exception.AuthException: Unable to obtain isolated JDBC connection [Access denied for user 'root'@'localhost' (using password: YES)] [n/a]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:87)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:101)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:51)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:366)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:235)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:212)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:44)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:251)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:203)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:170)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1392)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.populateSessionFactoryBuilder(EntityManagerFactoryBuilderImpl.java:1472)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1454)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:433)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:416)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:409)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1864)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1813)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:976)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:620)
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at com.training.MainServerApp.main(MainServerApp.java:13)
+Caused by: java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:840)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:416)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:237)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:180)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.hibernate.engine.jdbc.connections.internal.DataSourceConnectionProvider.getConnection(DataSourceConnectionProvider.java:137)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:508)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:48)
+	... 37 common frames omitted
+2026-02-12 09:54:56 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-12 09:54:56 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [undefined/unknown]
+	Database driver: undefined/unknown
+	Database dialect: MySQLDialect
+	Database version: 8.0
+	Default catalog/schema: unknown/unknown
+	Autocommit mode: undefined/unknown
+	Isolation level: NONE [default NONE]
+	JDBC fetch size: undefined/unknown
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-12 09:54:58 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-12 09:54:58 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-12 09:54:59 WARN  [main] org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 1045, SQLState: 28000
+2026-02-12 09:54:59 WARN  [main] org.hibernate.orm.jdbc.error - Access denied for user 'root'@'localhost' (using password: YES)
+2026-02-12 09:54:59 ERROR [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: Unable to build Hibernate SessionFactory  [persistence unit: default] ; nested exception is org.hibernate.exception.AuthException: Unable to open JDBC Connection for DDL execution [Access denied for user 'root'@'localhost' (using password: YES)] [n/a]
+2026-02-12 09:55:00 WARN  [main] o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to build Hibernate SessionFactory  [persistence unit: default] ; nested exception is org.hibernate.exception.AuthException: Unable to open JDBC Connection for DDL execution [Access denied for user 'root'@'localhost' (using password: YES)] [n/a]
+2026-02-12 09:55:00 INFO  [main] o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-02-12 09:55:00 INFO  [main] o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-12 09:55:00 ERROR [main] o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to build Hibernate SessionFactory  [persistence unit: default] ; nested exception is org.hibernate.exception.AuthException: Unable to open JDBC Connection for DDL execution [Access denied for user 'root'@'localhost' (using password: YES)] [n/a]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1817)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:976)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:620)
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at com.training.MainServerApp.main(MainServerApp.java:13)
+Caused by: jakarta.persistence.PersistenceException: Unable to build Hibernate SessionFactory  [persistence unit: default] ; nested exception is org.hibernate.exception.AuthException: Unable to open JDBC Connection for DDL execution [Access denied for user 'root'@'localhost' (using password: YES)] [n/a]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:428)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:409)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1864)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1813)
+	... 15 common frames omitted
+Caused by: org.hibernate.exception.AuthException: Unable to open JDBC Connection for DDL execution [Access denied for user 'root'@'localhost' (using password: YES)] [n/a]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:87)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:101)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:71)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:37)
+	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:61)
+	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcDatabaseMetaData(ImprovedExtractionContextImpl.java:68)
+	at org.hibernate.tool.schema.extract.internal.InformationExtractorJdbcDatabaseMetaDataImpl.getJdbcDatabaseMetaData(InformationExtractorJdbcDatabaseMetaDataImpl.java:38)
+	at org.hibernate.tool.schema.extract.internal.InformationExtractorJdbcDatabaseMetaDataImpl.processTableResultSet(InformationExtractorJdbcDatabaseMetaDataImpl.java:76)
+	at org.hibernate.tool.schema.extract.internal.AbstractInformationExtractorImpl.getTables(AbstractInformationExtractorImpl.java:496)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.getTablesInformation(DatabaseInformationImpl.java:124)
+	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:72)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:220)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:96)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:269)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$1(SchemaManagementToolCoordinator.java:101)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:100)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:35)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323)
+	at org.hibernate.internal.SessionFactoryRegistry.instantiateSessionFactory(SessionFactoryRegistry.java:64)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:437)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1456)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:433)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:416)
+	... 19 common frames omitted
+Caused by: java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:840)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:416)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:237)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:180)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.hibernate.engine.jdbc.connections.internal.DataSourceConnectionProvider.getConnection(DataSourceConnectionProvider.java:137)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:508)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:44)
+	... 42 common frames omitted
+2026-02-12 09:56:17 INFO  [main] com.training.MainServerApp - Starting MainServerApp using Java 17.0.8 with PID 5168 (C:\MoneyTransferSystem\Backend\backend\target\classes started by labuser in C:\MoneyTransferSystem\Backend)
+2026-02-12 09:56:17 INFO  [main] com.training.MainServerApp - No active profile set, falling back to 1 default profile: "default"
+2026-02-12 09:56:18 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-02-12 09:56:19 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-12 09:56:20 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 160 ms. Found 3 JPA repository interfaces.
+2026-02-12 09:56:22 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-02-12 09:56:22 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-02-12 09:56:22 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-12 09:56:22 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-12 09:56:22 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 5516 ms
+2026-02-12 09:56:23 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-12 09:56:23 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-12 09:56:25 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-12 09:56:25 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-12 09:56:25 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@568c9ee1
+2026-02-12 09:56:25 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-02-12 09:56:26 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-12 09:56:26 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/moneyTransferDB]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.1
+	Default catalog/schema: moneyTransferDB/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-12 09:56:28 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-12 09:56:28 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 09:56:28 INFO  [main] com.training.MainServerApp - Application started successfully!
+2026-02-12 09:56:29 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-12 09:56:31 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-12 09:56:31 INFO  [main] o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-02-12 09:56:31 WARN  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-02-12 09:56:33 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-02-12 09:56:33 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-02-12 09:56:33 INFO  [main] com.training.MainServerApp - Started MainServerApp in 17.949 seconds (process running for 19.047)
+2026-02-12 10:05:22 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-12 10:05:22 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-02-12 10:05:22 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 5 ms
+2026-02-12 10:05:22 WARN  [http-nio-8080-exec-1] o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/api/v1/user/login' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-02-12 10:05:23 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=first, password=first)]
+2026-02-12 10:05:23 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=first, password=first)]
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.login(..) with result: com.training.dto.user.UserSuccessLoginOrSignUpDto@73cd3911
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.loginUser(..) with result: <200 OK OK,com.training.dto.user.UserSuccessLoginOrSignUpDto@73cd3911,[]>
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [1]
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [1]
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [1]
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [1]
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@229695d2
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@229695d2,[]>
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@3d3fe91b
+2026-02-12 10:05:25 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@3d3fe91b,[]>
+2026-02-12 10:05:26 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: [com.training.dto.transaction.TransactionsDto@73ba3a1c, com.training.dto.transaction.TransactionsDto@50fc3a14, com.training.dto.transaction.TransactionsDto@256bce42, com.training.dto.transaction.TransactionsDto@79ac52bc, com.training.dto.transaction.TransactionsDto@5be4ed4f, com.training.dto.transaction.TransactionsDto@6a7950bd, com.training.dto.transaction.TransactionsDto@119b8a6e, com.training.dto.transaction.TransactionsDto@ab90353, com.training.dto.transaction.TransactionsDto@764b19de, com.training.dto.transaction.TransactionsDto@56975312, com.training.dto.transaction.TransactionsDto@1b926b54, com.training.dto.transaction.TransactionsDto@59f340ee, com.training.dto.transaction.TransactionsDto@775827e7, com.training.dto.transaction.TransactionsDto@1bbbe5dd, com.training.dto.transaction.TransactionsDto@137bf535, com.training.dto.transaction.TransactionsDto@504c2384, com.training.dto.transaction.TransactionsDto@669d5175, com.training.dto.transaction.TransactionsDto@224cd576, com.training.dto.transaction.TransactionsDto@6ed24e57, com.training.dto.transaction.TransactionsDto@5fb3000a, com.training.dto.transaction.TransactionsDto@53a9f470, com.training.dto.transaction.TransactionsDto@178a6c16, com.training.dto.transaction.TransactionsDto@6b563846, com.training.dto.transaction.TransactionsDto@2ca2d676, com.training.dto.transaction.TransactionsDto@3034ade6, com.training.dto.transaction.TransactionsDto@749a8d2a]
+2026-02-12 10:05:26 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[com.training.dto.transaction.TransactionsDto@73ba3a1c, com.training.dto.transaction.TransactionsDto@50fc3a14, com.training.dto.transaction.TransactionsDto@256bce42, com.training.dto.transaction.TransactionsDto@79ac52bc, com.training.dto.transaction.TransactionsDto@5be4ed4f, com.training.dto.transaction.TransactionsDto@6a7950bd, com.training.dto.transaction.TransactionsDto@119b8a6e, com.training.dto.transaction.TransactionsDto@ab90353, com.training.dto.transaction.TransactionsDto@764b19de, com.training.dto.transaction.TransactionsDto@56975312, com.training.dto.transaction.TransactionsDto@1b926b54, com.training.dto.transaction.TransactionsDto@59f340ee, com.training.dto.transaction.TransactionsDto@775827e7, com.training.dto.transaction.TransactionsDto@1bbbe5dd, com.training.dto.transaction.TransactionsDto@137bf535, com.training.dto.transaction.TransactionsDto@504c2384, com.training.dto.transaction.TransactionsDto@669d5175, com.training.dto.transaction.TransactionsDto@224cd576, com.training.dto.transaction.TransactionsDto@6ed24e57, com.training.dto.transaction.TransactionsDto@5fb3000a, com.training.dto.transaction.TransactionsDto@53a9f470, com.training.dto.transaction.TransactionsDto@178a6c16, com.training.dto.transaction.TransactionsDto@6b563846, com.training.dto.transaction.TransactionsDto@2ca2d676, com.training.dto.transaction.TransactionsDto@3034ade6, com.training.dto.transaction.TransactionsDto@749a8d2a],[]>
+2026-02-12 10:05:26 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:26 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:26 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@7c785277
+2026-02-12 10:05:26 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@7c785277,[]>
+2026-02-12 10:05:34 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [1]
+2026-02-12 10:05:34 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [1]
+2026-02-12 10:05:34 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: [com.training.dto.transaction.TransactionsDto@3a4829d1, com.training.dto.transaction.TransactionsDto@78c404e2, com.training.dto.transaction.TransactionsDto@6adc4eb2, com.training.dto.transaction.TransactionsDto@32c64408, com.training.dto.transaction.TransactionsDto@49bbf520, com.training.dto.transaction.TransactionsDto@11001be1, com.training.dto.transaction.TransactionsDto@19a17ead, com.training.dto.transaction.TransactionsDto@19c78f95, com.training.dto.transaction.TransactionsDto@fc36b78, com.training.dto.transaction.TransactionsDto@1e8da672, com.training.dto.transaction.TransactionsDto@c4bf718, com.training.dto.transaction.TransactionsDto@29d56a23, com.training.dto.transaction.TransactionsDto@3d595cca, com.training.dto.transaction.TransactionsDto@4e14d325, com.training.dto.transaction.TransactionsDto@1db40ec8, com.training.dto.transaction.TransactionsDto@1fb2eb2f, com.training.dto.transaction.TransactionsDto@68fa5b1f, com.training.dto.transaction.TransactionsDto@1f30de, com.training.dto.transaction.TransactionsDto@3de0ac5b, com.training.dto.transaction.TransactionsDto@3583c35b, com.training.dto.transaction.TransactionsDto@f9b4457, com.training.dto.transaction.TransactionsDto@767b1cba, com.training.dto.transaction.TransactionsDto@4e41e45a, com.training.dto.transaction.TransactionsDto@65f37fd2, com.training.dto.transaction.TransactionsDto@309f26c7, com.training.dto.transaction.TransactionsDto@1eaf72a2]
+2026-02-12 10:05:34 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[com.training.dto.transaction.TransactionsDto@3a4829d1, com.training.dto.transaction.TransactionsDto@78c404e2, com.training.dto.transaction.TransactionsDto@6adc4eb2, com.training.dto.transaction.TransactionsDto@32c64408, com.training.dto.transaction.TransactionsDto@49bbf520, com.training.dto.transaction.TransactionsDto@11001be1, com.training.dto.transaction.TransactionsDto@19a17ead, com.training.dto.transaction.TransactionsDto@19c78f95, com.training.dto.transaction.TransactionsDto@fc36b78, com.training.dto.transaction.TransactionsDto@1e8da672, com.training.dto.transaction.TransactionsDto@c4bf718, com.training.dto.transaction.TransactionsDto@29d56a23, com.training.dto.transaction.TransactionsDto@3d595cca, com.training.dto.transaction.TransactionsDto@4e14d325, com.training.dto.transaction.TransactionsDto@1db40ec8, com.training.dto.transaction.TransactionsDto@1fb2eb2f, com.training.dto.transaction.TransactionsDto@68fa5b1f, com.training.dto.transaction.TransactionsDto@1f30de, com.training.dto.transaction.TransactionsDto@3de0ac5b, com.training.dto.transaction.TransactionsDto@3583c35b, com.training.dto.transaction.TransactionsDto@f9b4457, com.training.dto.transaction.TransactionsDto@767b1cba, com.training.dto.transaction.TransactionsDto@4e41e45a, com.training.dto.transaction.TransactionsDto@65f37fd2, com.training.dto.transaction.TransactionsDto@309f26c7, com.training.dto.transaction.TransactionsDto@1eaf72a2],[]>
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@52f55556
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@52f55556,[]>
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@309a7c62
+2026-02-12 10:05:38 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@309a7c62,[]>
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@1449e883
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@1449e883,[]>
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@387181e4
+2026-02-12 10:05:40 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@387181e4,[]>
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@d1a7d19
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@d1a7d19,[]>
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@10a815a9
+2026-02-12 10:05:41 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@10a815a9,[]>
+2026-02-12 10:05:48 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [1]
+2026-02-12 10:05:48 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [1]
+2026-02-12 10:05:48 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: [com.training.dto.transaction.TransactionsDto@757e6e30, com.training.dto.transaction.TransactionsDto@6920515a, com.training.dto.transaction.TransactionsDto@44c76596, com.training.dto.transaction.TransactionsDto@786936d0, com.training.dto.transaction.TransactionsDto@7e60d803, com.training.dto.transaction.TransactionsDto@1521fc14, com.training.dto.transaction.TransactionsDto@6ab5d0f3, com.training.dto.transaction.TransactionsDto@5b5ba4c3, com.training.dto.transaction.TransactionsDto@2383df6b, com.training.dto.transaction.TransactionsDto@39d85653, com.training.dto.transaction.TransactionsDto@7dae2bd3, com.training.dto.transaction.TransactionsDto@7bd5e519, com.training.dto.transaction.TransactionsDto@4610158f, com.training.dto.transaction.TransactionsDto@3d81a9d0, com.training.dto.transaction.TransactionsDto@317ded00, com.training.dto.transaction.TransactionsDto@65543b1b, com.training.dto.transaction.TransactionsDto@23aef653, com.training.dto.transaction.TransactionsDto@135104df, com.training.dto.transaction.TransactionsDto@4d9aee58, com.training.dto.transaction.TransactionsDto@9528813, com.training.dto.transaction.TransactionsDto@5d9afb04, com.training.dto.transaction.TransactionsDto@46f66b94, com.training.dto.transaction.TransactionsDto@5c84b53c, com.training.dto.transaction.TransactionsDto@410bbcaf, com.training.dto.transaction.TransactionsDto@4b433d51, com.training.dto.transaction.TransactionsDto@3e9c4566]
+2026-02-12 10:05:48 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[com.training.dto.transaction.TransactionsDto@757e6e30, com.training.dto.transaction.TransactionsDto@6920515a, com.training.dto.transaction.TransactionsDto@44c76596, com.training.dto.transaction.TransactionsDto@786936d0, com.training.dto.transaction.TransactionsDto@7e60d803, com.training.dto.transaction.TransactionsDto@1521fc14, com.training.dto.transaction.TransactionsDto@6ab5d0f3, com.training.dto.transaction.TransactionsDto@5b5ba4c3, com.training.dto.transaction.TransactionsDto@2383df6b, com.training.dto.transaction.TransactionsDto@39d85653, com.training.dto.transaction.TransactionsDto@7dae2bd3, com.training.dto.transaction.TransactionsDto@7bd5e519, com.training.dto.transaction.TransactionsDto@4610158f, com.training.dto.transaction.TransactionsDto@3d81a9d0, com.training.dto.transaction.TransactionsDto@317ded00, com.training.dto.transaction.TransactionsDto@65543b1b, com.training.dto.transaction.TransactionsDto@23aef653, com.training.dto.transaction.TransactionsDto@135104df, com.training.dto.transaction.TransactionsDto@4d9aee58, com.training.dto.transaction.TransactionsDto@9528813, com.training.dto.transaction.TransactionsDto@5d9afb04, com.training.dto.transaction.TransactionsDto@46f66b94, com.training.dto.transaction.TransactionsDto@5c84b53c, com.training.dto.transaction.TransactionsDto@410bbcaf, com.training.dto.transaction.TransactionsDto@4b433d51, com.training.dto.transaction.TransactionsDto@3e9c4566],[]>
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@3837d735
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@3837d735,[]>
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@5d2f18d
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@5d2f18d,[]>
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [1]
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@153707de
+2026-02-12 10:05:50 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@153707de,[]>
+2026-02-12 10:05:51 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: [com.training.dto.transaction.TransactionsDto@6a646139, com.training.dto.transaction.TransactionsDto@50b6e7d5, com.training.dto.transaction.TransactionsDto@36f56f87, com.training.dto.transaction.TransactionsDto@3865f3fc, com.training.dto.transaction.TransactionsDto@71c13060, com.training.dto.transaction.TransactionsDto@16aee9c2, com.training.dto.transaction.TransactionsDto@bba35c7, com.training.dto.transaction.TransactionsDto@1c57cd5f, com.training.dto.transaction.TransactionsDto@64edac85, com.training.dto.transaction.TransactionsDto@56cb923, com.training.dto.transaction.TransactionsDto@5f22a044, com.training.dto.transaction.TransactionsDto@7d3da3ca, com.training.dto.transaction.TransactionsDto@74bda16c, com.training.dto.transaction.TransactionsDto@1478ab79, com.training.dto.transaction.TransactionsDto@5e120932, com.training.dto.transaction.TransactionsDto@4ea1d2c9, com.training.dto.transaction.TransactionsDto@578ebcb0, com.training.dto.transaction.TransactionsDto@67cf65b, com.training.dto.transaction.TransactionsDto@48e9243f, com.training.dto.transaction.TransactionsDto@81e8071, com.training.dto.transaction.TransactionsDto@2a57c6fe, com.training.dto.transaction.TransactionsDto@4bf833c1, com.training.dto.transaction.TransactionsDto@4a313e5d, com.training.dto.transaction.TransactionsDto@36503262, com.training.dto.transaction.TransactionsDto@22247260, com.training.dto.transaction.TransactionsDto@28483bde]
+2026-02-12 10:05:51 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[com.training.dto.transaction.TransactionsDto@6a646139, com.training.dto.transaction.TransactionsDto@50b6e7d5, com.training.dto.transaction.TransactionsDto@36f56f87, com.training.dto.transaction.TransactionsDto@3865f3fc, com.training.dto.transaction.TransactionsDto@71c13060, com.training.dto.transaction.TransactionsDto@16aee9c2, com.training.dto.transaction.TransactionsDto@bba35c7, com.training.dto.transaction.TransactionsDto@1c57cd5f, com.training.dto.transaction.TransactionsDto@64edac85, com.training.dto.transaction.TransactionsDto@56cb923, com.training.dto.transaction.TransactionsDto@5f22a044, com.training.dto.transaction.TransactionsDto@7d3da3ca, com.training.dto.transaction.TransactionsDto@74bda16c, com.training.dto.transaction.TransactionsDto@1478ab79, com.training.dto.transaction.TransactionsDto@5e120932, com.training.dto.transaction.TransactionsDto@4ea1d2c9, com.training.dto.transaction.TransactionsDto@578ebcb0, com.training.dto.transaction.TransactionsDto@67cf65b, com.training.dto.transaction.TransactionsDto@48e9243f, com.training.dto.transaction.TransactionsDto@81e8071, com.training.dto.transaction.TransactionsDto@2a57c6fe, com.training.dto.transaction.TransactionsDto@4bf833c1, com.training.dto.transaction.TransactionsDto@4a313e5d, com.training.dto.transaction.TransactionsDto@36503262, com.training.dto.transaction.TransactionsDto@22247260, com.training.dto.transaction.TransactionsDto@28483bde],[]>
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.transferMoney(..) with args: [com.training.dto.transaction.TransferRequestDto@1012ad59]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.transferMoney(..) with args: [com.training.dto.transaction.TransferRequestDto@1012ad59]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.transferMoney(..) with result: true
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.transferMoney(..) with result: <200 OK OK,true,[]>
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@5b64c162
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@5b64c162,[]>
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Entering: UserController.getUserDetails(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.getUserDetails(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.getUserDetails(..) with result: com.training.dto.UserDetailsResponseDto@66eebcf5
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.getUserDetails(..) with result: <200 OK OK,com.training.dto.UserDetailsResponseDto@66eebcf5,[]>
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [1]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@6bc21cbc
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@6bc21cbc,[]>
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: [com.training.dto.transaction.TransactionsDto@1b1c85ef, com.training.dto.transaction.TransactionsDto@54b9e62, com.training.dto.transaction.TransactionsDto@3918fbab, com.training.dto.transaction.TransactionsDto@643c2ba1, com.training.dto.transaction.TransactionsDto@1b70e934, com.training.dto.transaction.TransactionsDto@4291dcb6, com.training.dto.transaction.TransactionsDto@3c2ab2ec, com.training.dto.transaction.TransactionsDto@39cef7eb, com.training.dto.transaction.TransactionsDto@256b90af, com.training.dto.transaction.TransactionsDto@69d38cd8, com.training.dto.transaction.TransactionsDto@7fedc, com.training.dto.transaction.TransactionsDto@4eb83098, com.training.dto.transaction.TransactionsDto@372f3f08, com.training.dto.transaction.TransactionsDto@42efc079, com.training.dto.transaction.TransactionsDto@7da127e6, com.training.dto.transaction.TransactionsDto@7212f43a, com.training.dto.transaction.TransactionsDto@3c8b520f, com.training.dto.transaction.TransactionsDto@5bb1ef, com.training.dto.transaction.TransactionsDto@74313815, com.training.dto.transaction.TransactionsDto@1167b18d, com.training.dto.transaction.TransactionsDto@771a8284, com.training.dto.transaction.TransactionsDto@2a139141, com.training.dto.transaction.TransactionsDto@579fe586, com.training.dto.transaction.TransactionsDto@7b58cd21, com.training.dto.transaction.TransactionsDto@58f57e6c, com.training.dto.transaction.TransactionsDto@6e5a75aa, com.training.dto.transaction.TransactionsDto@46c11e32]
+2026-02-12 10:06:22 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[com.training.dto.transaction.TransactionsDto@1b1c85ef, com.training.dto.transaction.TransactionsDto@54b9e62, com.training.dto.transaction.TransactionsDto@3918fbab, com.training.dto.transaction.TransactionsDto@643c2ba1, com.training.dto.transaction.TransactionsDto@1b70e934, com.training.dto.transaction.TransactionsDto@4291dcb6, com.training.dto.transaction.TransactionsDto@3c2ab2ec, com.training.dto.transaction.TransactionsDto@39cef7eb, com.training.dto.transaction.TransactionsDto@256b90af, com.training.dto.transaction.TransactionsDto@69d38cd8, com.training.dto.transaction.TransactionsDto@7fedc, com.training.dto.transaction.TransactionsDto@4eb83098, com.training.dto.transaction.TransactionsDto@372f3f08, com.training.dto.transaction.TransactionsDto@42efc079, com.training.dto.transaction.TransactionsDto@7da127e6, com.training.dto.transaction.TransactionsDto@7212f43a, com.training.dto.transaction.TransactionsDto@3c8b520f, com.training.dto.transaction.TransactionsDto@5bb1ef, com.training.dto.transaction.TransactionsDto@74313815, com.training.dto.transaction.TransactionsDto@1167b18d, com.training.dto.transaction.TransactionsDto@771a8284, com.training.dto.transaction.TransactionsDto@2a139141, com.training.dto.transaction.TransactionsDto@579fe586, com.training.dto.transaction.TransactionsDto@7b58cd21, com.training.dto.transaction.TransactionsDto@58f57e6c, com.training.dto.transaction.TransactionsDto@6e5a75aa, com.training.dto.transaction.TransactionsDto@46c11e32],[]>
+2026-02-12 10:32:52 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-12 10:32:52 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-02-12 10:32:52 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 10:32:52 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-02-12 10:32:52 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-02-12 10:34:37 INFO  [main] com.training.MainServerApp - Starting MainServerApp using Java 17.0.8 with PID 7920 (C:\MoneyTransferSystem\Backend\backend\target\classes started by labuser in C:\MoneyTransferSystem\Backend)
+2026-02-12 10:34:37 INFO  [main] com.training.MainServerApp - No active profile set, falling back to 1 default profile: "default"
+2026-02-12 10:34:38 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-02-12 10:34:39 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-12 10:34:39 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 133 ms. Found 3 JPA repository interfaces.
+2026-02-12 10:34:41 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-02-12 10:34:41 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-02-12 10:34:41 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-12 10:34:41 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-12 10:34:42 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 4995 ms
+2026-02-12 10:34:42 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-12 10:34:43 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-12 10:34:44 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-12 10:34:44 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-12 10:34:45 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3b839f68
+2026-02-12 10:34:45 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-02-12 10:34:45 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-12 10:34:45 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/moneyTransferDB]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.1
+	Default catalog/schema: moneyTransferDB/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-12 10:34:47 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-12 10:34:47 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 10:34:47 INFO  [main] com.training.MainServerApp - Application started successfully!
+2026-02-12 10:34:48 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-12 10:34:50 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-12 10:34:50 INFO  [main] o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-02-12 10:34:50 WARN  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-02-12 10:34:52 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-02-12 10:34:52 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-02-12 10:34:52 INFO  [main] com.training.MainServerApp - Started MainServerApp in 17.519 seconds (process running for 18.64)
+2026-02-12 10:40:03 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-12 10:40:03 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-02-12 10:40:03 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 5 ms
+2026-02-12 10:40:03 WARN  [http-nio-8080-exec-1] o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/api/v1/user/1' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-02-12 10:46:36 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-12 10:46:36 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-02-12 10:46:36 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 10:46:36 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-02-12 10:46:36 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

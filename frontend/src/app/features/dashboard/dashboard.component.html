@@ -110,15 +110,15 @@
 
       <div
         class="action-item"
-        (click)="logout()"
+        (click)="toggleAddAccountForm()"
         tabindex="0"
-        (keyup.enter)="logout()"
+        (keyup.enter)="toggleAddAccountForm()"
       >
-        <div class="icon-circle bg-red-light">
-          <mat-icon class="icon-red">logout</mat-icon>
+        <div class="icon-circle bg-purple-light">
+          <mat-icon class="icon-purple">add_card</mat-icon>
         </div>
-        <span class="action-label">Logout</span>
-        <div class="action-sub">Sign out from your account</div>
+        <span class="action-label">Add Account</span>
+        <div class="action-sub">Create a new savings or current account</div>
       </div>
     </div>
     <ng-template #actionsSkeleton>
@@ -130,6 +130,42 @@
         </div>
       </div>
     </ng-template>
+
+    <mat-card class="add-account-card" *ngIf="showAddAccountForm">
+      <mat-card-content>
+        <div class="add-account-header">
+          <div>
+            <h4>Create New Account</h4>
+            <p>Choose account type and submit to create a new account.</p>
+          </div>
+          <button mat-icon-button type="button" (click)="toggleAddAccountForm()" aria-label="Close add account form">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <form [formGroup]="addAccountForm" (ngSubmit)="createAccount()" class="add-account-form">
+          <mat-form-field appearance="outline" class="account-type-field">
+            <mat-label>Account Type</mat-label>
+            <mat-select formControlName="accountType">
+              <mat-option *ngFor="let type of accountTypeOptions" [value]="type">
+                {{ type }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="addAccountForm.get('accountType')?.hasError('required')">
+              Account type is required
+            </mat-error>
+          </mat-form-field>
+
+          <div class="add-account-actions">
+            <button mat-button type="button" (click)="toggleAddAccountForm()">Cancel</button>
+            <button mat-flat-button color="primary" type="submit" [disabled]="addAccountForm.invalid || isCreatingAccount">
+              <mat-spinner diameter="18" *ngIf="isCreatingAccount; else addAccountText"></mat-spinner>
+              <ng-template #addAccountText>Create Account</ng-template>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
   </section>
 
   <!-- Quick Stats -->
@@ -168,4 +204,3 @@
     </div>
   </section>
 </div>
-

@@ -22,7 +22,8 @@ export function mapLoginSuccessToSessionUser(
   dto: ApiUserSuccessLoginOrSignUpDto,
   holderName: string
 ): SessionUser {
-  const firstAccountNumber = dto.accountNumbers?.[0];
+  const accountNumbers = dto.accountNumbers ?? dto.accounts ?? [];
+  const firstAccountNumber = accountNumbers[0];
   return {
     token: dto.token,
     holderName,
@@ -77,4 +78,3 @@ export function mapApiTransactionsDtoToTransaction(
     otherAccountName: dto.otherAccountName
   };
 }
-

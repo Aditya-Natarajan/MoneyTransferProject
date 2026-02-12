@@ -15,7 +15,7 @@ const routes: Routes = [
     { path: 'signup', component: SignupComponent },
     { path: 'forgot-password', component: ForgotPasswordComponent },
     {
-        path: '', component: LayoutComponent, canActivate: [AuthGuard], children: [
+        path: '', component: LayoutComponent, children: [
             { path: 'dashboard', component: DashboardComponent },
             { path: 'transfer', component: TransferComponent },
             { path: 'history', component: HistoryComponent },
