@@ -20,7 +20,7 @@
           <div class="detail-row">
             <div class="label">Full name</div>
             <div class="value">
-              {{ profileForm.get('fullName')?.value || (account$ | async)?.fullName || '—' }}
+              {{ profileForm.get('fullName')?.value || (account$ | async)?.holderName || '—' }}
             </div>
           </div>
 
@@ -93,4 +93,3 @@
     </mat-card-actions>
   </mat-card>
 </div>
-

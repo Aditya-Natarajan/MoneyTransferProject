@@ -1,127 +1,199 @@
-<div class="signup-container">
-  <mat-card class="signup-card">
-    <div class="logo-container">
-      <div class="logo-circle">
-        <mat-icon class="rupee-icon">currency_rupee</mat-icon>
+<div class="page-bg">
+  <div class="card-wrapper">
+    <mat-card *ngIf="!showAccountSelection" class="split-card">
+      <div class="blue-side">
+        <div class="blue-content">
+          <div class="logo-row">
+            <div class="logo-circle">
+              <mat-icon class="rupee-icon">currency_rupee</mat-icon>
+            </div>
+            <h1 class="brand">Money Transfer</h1>
+          </div>
+
+          <h2 class="headline">Create Your Account</h2>
+          <p class="tagline">Open your account in minutes. Enjoy seamless banking with powerful tools built for you.</p>
+
+          <div class="features">
+            <div class="feat">
+              <div class="feat-icon"><mat-icon>flash_on</mat-icon></div>
+              <div>
+                <div class="feat-title">Quick Setup</div>
+                <div class="feat-desc">Get started with just a few details - no paperwork</div>
+              </div>
+            </div>
+            <div class="feat">
+              <div class="feat-icon"><mat-icon>security</mat-icon></div>
+              <div>
+                <div class="feat-title">Multiple Account Types</div>
+                <div class="feat-desc">Choose from savings or current account options</div>
+              </div>
+            </div>
+            <div class="feat">
+              <div class="feat-icon"><mat-icon>account_balance_wallet</mat-icon></div>
+              <div>
+                <div class="feat-title">Smart Money Tools</div>
+                <div class="feat-desc">Track balances and transfers in one place</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <h2 class="welcome-text">Create Account</h2>
+      <div class="form-side">
+        <h2 class="form-heading">Create Account</h2>
+        <p class="form-sub">Fill in your details below</p>
 
-    <mat-card-content>
-      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
-        <div class="form-group">
-          <label class="custom-label">First Name</label>
-          <mat-form-field appearance="outline" class="full-width no-bottom-padding" color="primary">
-            <input matInput formControlName="firstName" placeholder="Enter your first name" />
-            <mat-error *ngIf="signupForm.get('firstName')?.hasError('required')">
-              First name is required
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('firstName')?.hasError('serverError')">
-              {{ signupForm.get('firstName')?.getError('serverError') }}
-            </mat-error>
-          </mat-form-field>
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+          <div class="form-row">
+            <div class="field half">
+              <label class="lbl">FIRST NAME</label>
+              <mat-form-field appearance="outline" class="full-width" color="primary">
+                <input matInput formControlName="firstName" placeholder="First name" />
+                <mat-error *ngIf="signupForm.get('firstName')?.hasError('required')">Required</mat-error>
+                <mat-error *ngIf="signupForm.get('firstName')?.hasError('serverError')">
+                  {{ signupForm.get('firstName')?.getError('serverError') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="field half">
+              <label class="lbl">LAST NAME</label>
+              <mat-form-field appearance="outline" class="full-width" color="primary">
+                <input matInput formControlName="lastName" placeholder="Last name" />
+                <mat-error *ngIf="signupForm.get('lastName')?.hasError('required')">Required</mat-error>
+                <mat-error *ngIf="signupForm.get('lastName')?.hasError('serverError')">
+                  {{ signupForm.get('lastName')?.getError('serverError') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field half">
+              <label class="lbl">USERNAME</label>
+              <mat-form-field appearance="outline" class="full-width" color="primary">
+                <input matInput formControlName="username" placeholder="Username" />
+                <mat-error *ngIf="signupForm.get('username')?.hasError('required')">Required</mat-error>
+                <mat-error *ngIf="signupForm.get('username')?.hasError('serverError')">
+                  {{ signupForm.get('username')?.getError('serverError') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="field half">
+              <label class="lbl">EMAIL</label>
+              <mat-form-field appearance="outline" class="full-width" color="primary">
+                <input matInput type="email" formControlName="email" placeholder="Email" />
+                <mat-error *ngIf="signupForm.get('email')?.hasError('required')">Required</mat-error>
+                <mat-error *ngIf="signupForm.get('email')?.hasError('email')">Invalid</mat-error>
+                <mat-error *ngIf="signupForm.get('email')?.hasError('serverError')">
+                  {{ signupForm.get('email')?.getError('serverError') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field half">
+              <label class="lbl">PHONE NUMBER</label>
+              <mat-form-field appearance="outline" class="full-width" color="primary">
+                <input matInput type="tel" formControlName="phoneNumber" placeholder="Phone" />
+                <mat-error *ngIf="signupForm.get('phoneNumber')?.hasError('required')">Required</mat-error>
+                <mat-error *ngIf="signupForm.get('phoneNumber')?.hasError('pattern')">Invalid</mat-error>
+                <mat-error *ngIf="signupForm.get('phoneNumber')?.hasError('serverError')">
+                  {{ signupForm.get('phoneNumber')?.getError('serverError') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <div class="field half">
+              <label class="lbl">PASSWORD</label>
+              <mat-form-field appearance="outline" class="full-width" color="primary">
+                <input
+                  matInput
+                  [type]="hidePassword ? 'password' : 'text'"
+                  formControlName="password"
+                  placeholder="Password"
+                />
+                <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+                  <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                <mat-error *ngIf="signupForm.get('password')?.hasError('required')">Required</mat-error>
+                <mat-error *ngIf="signupForm.get('password')?.hasError('minlength')">Min 6 chars</mat-error>
+                <mat-error *ngIf="signupForm.get('password')?.hasError('serverError')">
+                  {{ signupForm.get('password')?.getError('serverError') }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="acct-types-section">
+            <label class="lbl">SELECT ACCOUNT TYPE</label>
+            <p class="section-sub">Choose the type of account you want to open</p>
+
+            <div class="acct-grid">
+              <div
+                *ngFor="let type of accountTypes"
+                class="acct-type-card"
+                [class.selected]="isAccountTypeSelected(type.value)"
+                [class.disabled]="!canSelectMore() && !isAccountTypeSelected(type.value)"
+                (click)="toggleAccountType(type.value)"
+              >
+                <mat-icon class="acct-type-icon">{{ type.icon }}</mat-icon>
+                <div class="acct-type-info">
+                  <div class="acct-type-label">{{ type.label }}</div>
+                  <div class="acct-type-desc">{{ type.description }}</div>
+                </div>
+                <mat-icon class="check-icon" *ngIf="isAccountTypeSelected(type.value)">check_circle</mat-icon>
+              </div>
+            </div>
+
+            <div class="sel-count" *ngIf="selectedAccountTypes.length > 0">
+              {{ selectedAccountTypes.length }} of 1 selected
+            </div>
+          </div>
+
+          <button
+            mat-flat-button
+            color="primary"
+            class="submit-btn"
+            type="submit"
+            [disabled]="signupForm.invalid || selectedAccountTypes.length === 0 || (isLoading$ | async)"
+          >
+            <mat-spinner diameter="20" *ngIf="isLoading$ | async; else signupText" class="white-spinner"></mat-spinner>
+            <ng-template #signupText>Sign Up Now</ng-template>
+          </button>
+
+          <div class="alt-link">
+            <span>Already have an account? </span>
+            <a routerLink="/login">Login here</a>
+          </div>
+        </form>
+      </div>
+    </mat-card>
+
+    <mat-card *ngIf="showAccountSelection" class="select-card">
+      <mat-card-content>
+        <h3 class="form-heading">Select Account</h3>
+        <p class="form-sub">You have multiple accounts. Please select one to continue.</p>
+
+        <div class="accounts-list">
+          <div *ngFor="let account of signupResponse?.accountNumbers; let i = index">
+            <mat-card
+              class="account-card"
+              (click)="proceedWithAccount(signupResponse!.accountNumbers[i], signupResponse!.accountBalance[i])"
+            >
+              <mat-card-content class="account-body">
+                <div class="acct-info">
+                  <mat-icon color="primary">account_balance</mat-icon>
+                  <div>
+                    <div class="acct-num">{{ getAccountLabel(i) }}</div>
+                    <div class="acct-bal">{{ getFormattedBalance(i) }}</div>
+                  </div>
+                </div>
+                <button mat-raised-button color="primary" class="sel-btn">Select</button>
+              </mat-card-content>
+            </mat-card>
+          </div>
         </div>
-
-        <div class="form-group">
-          <label class="custom-label">Last Name</label>
-          <mat-form-field appearance="outline" class="full-width no-bottom-padding" color="primary">
-            <input matInput formControlName="lastName" placeholder="Enter your last name" />
-            <mat-error *ngIf="signupForm.get('lastName')?.hasError('required')">
-              Last name is required
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('lastName')?.hasError('serverError')">
-              {{ signupForm.get('lastName')?.getError('serverError') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
-        <div class="form-group">
-          <label class="custom-label">Username</label>
-          <mat-form-field appearance="outline" class="full-width no-bottom-padding" color="primary">
-            <input matInput formControlName="username" placeholder="Choose a username" />
-            <mat-error *ngIf="signupForm.get('username')?.hasError('required')">
-              Username is required
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('username')?.hasError('serverError')">
-              {{ signupForm.get('username')?.getError('serverError') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
-        <div class="form-group">
-          <label class="custom-label">Email</label>
-          <mat-form-field appearance="outline" class="full-width no-bottom-padding" color="primary">
-            <input matInput type="email" formControlName="email" placeholder="Enter your email" />
-            <mat-error *ngIf="signupForm.get('email')?.hasError('required')">
-              Email is required
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('email')?.hasError('email')">
-              Please enter a valid email
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('email')?.hasError('serverError')">
-              {{ signupForm.get('email')?.getError('serverError') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
-        <div class="form-group">
-          <label class="custom-label">Phone Number</label>
-          <mat-form-field appearance="outline" class="full-width no-bottom-padding" color="primary">
-            <input matInput type="tel" formControlName="phoneNumber" placeholder="Enter your phone number" />
-            <mat-error *ngIf="signupForm.get('phoneNumber')?.hasError('required')">
-              Phone number is required
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('phoneNumber')?.hasError('pattern')">
-              Please enter a valid phone number
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('phoneNumber')?.hasError('serverError')">
-              {{ signupForm.get('phoneNumber')?.getError('serverError') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
-        <div class="form-group">
-          <label class="custom-label">Password</label>
-          <mat-form-field appearance="outline" class="full-width no-bottom-padding" color="primary">
-            <input
-              matInput
-              [type]="hidePassword ? 'password' : 'text'"
-              formControlName="password"
-              placeholder="Enter your password"
-            />
-            <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
-              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-            </button>
-            <mat-error *ngIf="signupForm.get('password')?.hasError('required')">
-              Password is required
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('password')?.hasError('minlength')">
-              Password must be at least 6 characters
-            </mat-error>
-            <mat-error *ngIf="signupForm.get('password')?.hasError('serverError')">
-              {{ signupForm.get('password')?.getError('serverError') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
-        <button
-          mat-flat-button
-          color="primary"
-          class="signup-button"
-          type="submit"
-          [disabled]="signupForm.invalid || (isLoading$ | async)"
-        >
-          <mat-spinner diameter="20" *ngIf="isLoading$ | async; else signupText" class="white-spinner"></mat-spinner>
-          <ng-template #signupText>Sign Up</ng-template>
-        </button>
-
-        <div class="login-link">
-          <span>Already have an account? </span>
-          <a routerLink="/login">Login</a>
-        </div>
-      </form>
-    </mat-card-content>
-  </mat-card>
+      </mat-card-content>
+    </mat-card>
+  </div>
 </div>
-

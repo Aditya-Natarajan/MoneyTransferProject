@@ -32,12 +32,11 @@ public class AccountServiceImpl implements AccountService {
         // extract data
         Account account = new Account(null,
                 accountCreateDto.getAccountHolderName(),
-                10000.0,null,
+                10000.0, null,
                 LocalDateTime.now(),
                 accountCreateDto.getAccountType(),
                 AccountStatus.ACTIVE,
-                userRepo.findById(accountCreateDto.getUserId()).get()
-        );
+                userRepo.findById(accountCreateDto.getUserId()).get());
         accountRepo.saveAndFlush(account);
         List<Account> accounts = accountRepo.findAllByUser_UserId(accountCreateDto.getUserId());
         List<AccountType> types = new ArrayList<>();
@@ -65,11 +64,13 @@ public class AccountServiceImpl implements AccountService {
 
     public AccountDataDto getAccountDetails(Long id) throws UserNotFoundException {
         List<Account> accounts = accountRepo.findAllByUser_UserId(id);
-        if(accounts.isEmpty()){
-            throw new UserNotFoundException("User not found");
+        if (accounts.isEmpty()) {
+            // Lazy create account if not found
+            createDefaultAccountForUser(id);
+            accounts = accountRepo.findAllByUser_UserId(id);
         }
         AccountDataDto response = new AccountDataDto();
-        for(Account account : accounts){
+        for (Account account : accounts) {
             response.addAccount(account.getAccountId());
             response.addBalance(account.getAccountBalance());
         }
@@ -78,13 +79,30 @@ public class AccountServiceImpl implements AccountService {
 
     public AccountDataDto getAllAccountsData(Long id) {
         List<Account> accounts = accountRepo.findAllByUser_UserId(id);
+        if (accounts.isEmpty()) {
+            createDefaultAccountForUser(id);
+            accounts = accountRepo.findAllByUser_UserId(id);
+        }
         AccountDataDto res = new AccountDataDto();
-        for (Account account:accounts) {
+        for (Account account : accounts) {
             res.addAccount(account.getAccountId());
             res.addStatus(account.getAccountStatus().name());
             res.addType(account.getAccountType().name());
             res.addBalance(account.getAccountBalance());
         }
         return res;
+    }
+
+    private void createDefaultAccountForUser(Long userId) {
+        com.training.entities.User user = userRepo.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        Account account = new Account(null,
+                user.getFirstName() + " " + user.getLastName(),
+                10000.0, null,
+                LocalDateTime.now(),
+                AccountType.SAVINGS,
+                AccountStatus.ACTIVE,
+                user);
+        accountRepo.saveAndFlush(account);
     }
 }

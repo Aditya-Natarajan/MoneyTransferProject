@@ -1,0 +1,330 @@
+2026-02-12 01:32:18 INFO  [main] com.training.MainServerApp - Starting MainServerApp using Java 21.0.9 with PID 42149 (/Users/anupamkashyap/Desktop/Latest/MoneyTransferProject/Backend/backend/target/classes started by anupamkashyap in /Users/anupamkashyap/Desktop/Latest/MoneyTransferProject)
+2026-02-12 01:32:18 INFO  [main] com.training.MainServerApp - No active profile set, falling back to 1 default profile: "default"
+2026-02-12 01:32:18 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-02-12 01:32:18 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-12 01:32:18 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 23 ms. Found 3 JPA repository interfaces.
+2026-02-12 01:32:18 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-02-12 01:32:18 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-02-12 01:32:18 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-12 01:32:18 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-12 01:32:18 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 668 ms
+2026-02-12 01:32:18 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-12 01:32:18 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-12 01:32:19 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-12 01:32:19 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-12 01:32:19 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@67292fc7
+2026-02-12 01:32:19 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-02-12 01:32:19 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-12 01:32:19 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/moneyTransferDB]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 9.6
+	Default catalog/schema: moneyTransferDB/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-12 01:32:19 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-12 01:32:19 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 01:32:19 INFO  [main] com.training.MainServerApp - Application started successfully!
+2026-02-12 01:32:19 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-12 01:32:20 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-12 01:32:20 INFO  [main] o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-02-12 01:32:20 WARN  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-02-12 01:32:20 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-02-12 01:32:20 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-02-12 01:32:20 INFO  [main] com.training.MainServerApp - Started MainServerApp in 2.495 seconds (process running for 2.643)
+2026-02-12 01:33:16 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-12 01:33:16 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-02-12 01:33:16 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-02-12 01:33:16 WARN  [http-nio-8080-exec-1] o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/api/v1/user/signup' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-02-12 01:33:16 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: UserController.signUpNewUser(..) with args: [com.training.dto.user.UserSignUpDto@1df13981]
+2026-02-12 01:33:16 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.signUp(..) with args: [com.training.dto.user.UserSignUpDto@1df13981]
+2026-02-12 01:33:16 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: GlobalExceptionHandler.handleUserAlreadyExistsException() with args: []
+2026-02-12 01:33:16 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Exiting: GlobalExceptionHandler.handleUserAlreadyExistsException() with result: <400 BAD_REQUEST Bad Request,{message=User Already Exists},[]>
+2026-02-12 01:33:34 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=water, password=water)]
+2026-02-12 01:33:34 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=water, password=water)]
+2026-02-12 01:33:35 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: GlobalExceptionHandler.handleUserNotFoundException() with args: []
+2026-02-12 01:33:35 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: GlobalExceptionHandler.handleUserNotFoundException() with result: <400 BAD_REQUEST Bad Request,{message=User not found},[]>
+2026-02-12 01:36:21 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-12 01:36:21 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-02-12 01:36:21 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 01:36:21 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-02-12 01:36:21 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-02-12 02:29:46 INFO  [main] com.training.MainServerApp - Starting MainServerApp using Java 21.0.9 with PID 73998 (/Users/anupamkashyap/Desktop/Latest/MoneyTransferProject/Backend/backend/target/classes started by anupamkashyap in /Users/anupamkashyap/Desktop/Latest/MoneyTransferProject)
+2026-02-12 02:29:46 INFO  [main] com.training.MainServerApp - No active profile set, falling back to 1 default profile: "default"
+2026-02-12 02:29:46 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-02-12 02:29:46 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-12 02:29:46 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 3 JPA repository interfaces.
+2026-02-12 02:29:46 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-02-12 02:29:46 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-02-12 02:29:46 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-12 02:29:46 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-12 02:29:46 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 545 ms
+2026-02-12 02:29:46 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-12 02:29:46 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-12 02:29:47 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-12 02:29:47 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-12 02:29:47 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@349996a6
+2026-02-12 02:29:47 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-02-12 02:29:47 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-12 02:29:47 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/moneyTransferDB]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 9.6
+	Default catalog/schema: moneyTransferDB/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-12 02:29:47 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-12 02:29:47 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 02:29:47 INFO  [main] com.training.MainServerApp - Application started successfully!
+2026-02-12 02:29:47 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-12 02:29:47 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-12 02:29:47 INFO  [main] o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-02-12 02:29:47 WARN  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-02-12 02:29:48 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-02-12 02:29:48 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-02-12 02:29:48 INFO  [main] com.training.MainServerApp - Started MainServerApp in 2.16 seconds (process running for 2.291)
+2026-02-12 02:30:50 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-12 02:30:50 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-02-12 02:30:50 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-02-12 02:30:50 WARN  [http-nio-8080-exec-1] o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/api/v1/user/signup' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-02-12 02:30:50 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: UserController.signUpNewUser(..) with args: [com.training.dto.user.UserSignUpDto@2c191664]
+2026-02-12 02:30:50 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.signUp(..) with args: [com.training.dto.user.UserSignUpDto@2c191664]
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.signUp(..) with result: com.training.dto.user.UserSuccessLoginOrSignUpDto@70be2f62
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.signUpNewUser(..) with result: <200 OK OK,com.training.dto.user.UserSuccessLoginOrSignUpDto@70be2f62,[]>
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@18b9b7ec
+2026-02-12 02:30:51 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@18b9b7ec,[]>
+2026-02-12 02:31:26 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:31:26 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:31:26 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:31:26 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:32:39 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.transferMoney(..) with args: [com.training.dto.transaction.TransferRequestDto@50dc1c89]
+2026-02-12 02:32:39 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.transferMoney(..) with args: [com.training.dto.transaction.TransferRequestDto@50dc1c89]
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=ayush, password=12345678)]
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=ayush, password=12345678)]
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.login(..) with result: com.training.dto.user.UserSuccessLoginOrSignUpDto@120ab226
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.loginUser(..) with result: <200 OK OK,com.training.dto.user.UserSuccessLoginOrSignUpDto@120ab226,[]>
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [2]
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [2]
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [2]
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [2]
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@64be9b57
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@64be9b57,[]>
+2026-02-12 02:32:53 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:33:48 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.transferMoney(..) with args: [com.training.dto.transaction.TransferRequestDto@373994e7]
+2026-02-12 02:33:48 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.transferMoney(..) with args: [com.training.dto.transaction.TransferRequestDto@373994e7]
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=first, password=first1)]
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=first, password=first1)]
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.login(..) with result: com.training.dto.user.UserSuccessLoginOrSignUpDto@3143a208
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.loginUser(..) with result: <200 OK OK,com.training.dto.user.UserSuccessLoginOrSignUpDto@3143a208,[]>
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [1]
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [1]
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [1]
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [1]
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@4e00940c
+2026-02-12 02:34:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@4e00940c,[]>
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=aditya, password=12345678)]
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=aditya, password=12345678)]
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.login(..) with result: com.training.dto.user.UserSuccessLoginOrSignUpDto@2826aa6d
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.loginUser(..) with result: <200 OK OK,com.training.dto.user.UserSuccessLoginOrSignUpDto@2826aa6d,[]>
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@40bb9de9
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:35:53 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@40bb9de9,[]>
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@5e9db6b4
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@5e9db6b4,[]>
+2026-02-12 02:36:12 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:36:14 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:36:14 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:36:14 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:36:14 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:36:17 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:36:17 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:36:17 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:36:17 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@35c7ec1c
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@35c7ec1c,[]>
+2026-02-12 02:36:21 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@3d459fb9
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:50:01 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@3d459fb9,[]>
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@3711e77d
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:50:06 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@3711e77d,[]>
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@12e087fa
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@12e087fa,[]>
+2026-02-12 02:55:04 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@6bd723b1
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@6bd723b1,[]>
+2026-02-12 02:55:06 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@1abb34b3
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@1abb34b3,[]>
+2026-02-12 02:55:16 INFO  [http-nio-8080-exec-2] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [6]
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [6]
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@d3dbaa4
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-1] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@d3dbaa4,[]>
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [6]
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [6]
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Service] Exiting: TransactionServiceImpl.getTransactions(..) with result: []
+2026-02-12 02:55:25 INFO  [http-nio-8080-exec-3] com.training.aop.LoggingAspect - [Controller] Exiting: TransactionController.getAllTransactions(..) with result: <200 OK OK,[],[]>
+2026-02-12 02:55:39 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=first, password=sirst1)]
+2026-02-12 02:55:39 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=first, password=sirst1)]
+2026-02-12 02:55:39 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Entering: GlobalExceptionHandler.handleUserNotFoundException() with args: []
+2026-02-12 02:55:39 INFO  [http-nio-8080-exec-5] com.training.aop.LoggingAspect - [Controller] Exiting: GlobalExceptionHandler.handleUserNotFoundException() with result: <400 BAD_REQUEST Bad Request,{message=User not found},[]>
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=first, password=first1)]
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=first, password=first1)]
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.login(..) with result: com.training.dto.user.UserSuccessLoginOrSignUpDto@fa2eb11
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-4] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.loginUser(..) with result: <200 OK OK,com.training.dto.user.UserSuccessLoginOrSignUpDto@fa2eb11,[]>
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [1]
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [1]
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [1]
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-7] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [1]
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@a4b27cd
+2026-02-12 02:55:50 INFO  [http-nio-8080-exec-6] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@a4b27cd,[]>
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Entering: UserController.loginUser(..) with args: [UserLoginDto(username=ayush, password=12345678)]
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Entering: UserServiceImpl.login(..) with args: [UserLoginDto(username=ayush, password=12345678)]
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Service] Exiting: UserServiceImpl.login(..) with result: com.training.dto.user.UserSuccessLoginOrSignUpDto@551ad321
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-9] com.training.aop.LoggingAspect - [Controller] Exiting: UserController.loginUser(..) with result: <200 OK OK,com.training.dto.user.UserSuccessLoginOrSignUpDto@551ad321,[]>
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Controller] Entering: TransactionController.getAllTransactions(..) with args: [2]
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-10] com.training.aop.LoggingAspect - [Service] Entering: TransactionServiceImpl.getTransactions(..) with args: [2]
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Entering: AccountController.fetchAllAccountsData(..) with args: [2]
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Entering: AccountServiceImpl.getAllAccountsData(..) with args: [2]
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Service] Exiting: AccountServiceImpl.getAllAccountsData(..) with result: com.training.dto.AccountDataDto@791425bb
+2026-02-12 02:56:05 INFO  [http-nio-8080-exec-8] com.training.aop.LoggingAspect - [Controller] Exiting: AccountController.fetchAllAccountsData(..) with result: <200 OK OK,com.training.dto.AccountDataDto@791425bb,[]>
+2026-02-12 02:58:42 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=54s459ms).
+2026-02-12 03:03:27 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m15s851ms).
+2026-02-12 03:07:43 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m16s30ms).
+2026-02-12 03:24:09 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m55s827ms).
+2026-02-12 03:40:04 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s921ms).
+2026-02-12 03:56:30 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m55s762ms).
+2026-02-12 04:12:25 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s888ms).
+2026-02-12 04:29:08 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m13s491ms).
+2026-02-12 04:45:33 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s920ms).
+2026-02-12 04:59:18 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m44s940ms).
+2026-02-12 05:15:13 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s908ms).
+2026-02-12 05:31:38 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s905ms).
+2026-02-12 05:47:33 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s910ms).
+2026-02-12 06:00:01 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=12m28s320ms).
+2026-02-12 06:16:27 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m55s749ms).
+2026-02-12 06:32:22 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s922ms).
+2026-02-12 06:48:47 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s929ms).
+2026-02-12 07:01:23 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=12m6s532ms).
+2026-02-12 07:17:18 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m54s919ms).
+2026-02-12 07:33:48 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m3ms).
+2026-02-12 07:49:33 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m44s850ms).
+2026-02-12 07:50:28 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=54s895ms).
+2026-02-12 08:02:05 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m36s859ms).
+2026-02-12 08:18:43 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m8s239ms).
+2026-02-12 08:22:01 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m17s950ms).
+2026-02-12 08:23:18 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=47s139ms).
+2026-02-12 08:23:28 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-12 08:23:28 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-02-12 08:23:28 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 08:23:28 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-02-12 08:23:28 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-02-12 09:48:45 INFO  [main] com.training.MainServerApp - Starting MainServerApp using Java 21.0.9 with PID 83625 (/Users/anupamkashyap/Desktop/Latest/MoneyTransferProject/Backend/backend/target/classes started by anupamkashyap in /Users/anupamkashyap/Desktop/Latest/MoneyTransferProject)
+2026-02-12 09:48:45 INFO  [main] com.training.MainServerApp - No active profile set, falling back to 1 default profile: "default"
+2026-02-12 09:48:45 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-02-12 09:48:45 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-12 09:48:45 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 18 ms. Found 3 JPA repository interfaces.
+2026-02-12 09:48:45 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-02-12 09:48:45 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-02-12 09:48:45 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-12 09:48:45 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-12 09:48:46 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 661 ms
+2026-02-12 09:48:46 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-12 09:48:46 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-12 09:48:46 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-12 09:48:46 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-12 09:48:46 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@33827b88
+2026-02-12 09:48:46 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-02-12 09:48:46 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-12 09:48:46 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/moneyTransferDB]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 9.6
+	Default catalog/schema: moneyTransferDB/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-12 09:48:46 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-12 09:48:46 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 09:48:46 INFO  [main] com.training.MainServerApp - Application started successfully!
+2026-02-12 09:48:46 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-12 09:48:47 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-12 09:48:47 INFO  [main] o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-02-12 09:48:47 WARN  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-02-12 09:48:47 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-02-12 09:48:47 INFO  [main] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-02-12 09:48:47 INFO  [main] com.training.MainServerApp - Started MainServerApp in 2.398 seconds (process running for 2.538)
+2026-02-12 09:55:56 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m26s92ms).
+2026-02-12 09:57:51 INFO  [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-12 09:57:51 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-02-12 09:57:51 INFO  [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-02-12 09:57:51 WARN  [http-nio-8080-exec-1] o.s.w.s.h.HandlerMappingIntrospector - Cache miss for REQUEST dispatch to '/api/v1/user/2' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2026-02-12 10:28:45 WARN  [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m19s105ms).
+2026-02-12 10:29:47 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-12 10:29:47 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-02-12 10:29:47 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-12 10:29:47 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-02-12 10:29:47 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

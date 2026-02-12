@@ -5,7 +5,6 @@ import { AuthService } from '../../services/auth.service';
 import { Account } from '../../core/models/account.model';
 import { Observable } from 'rxjs';
 import { Transaction, TransactionType, TransactionStatus } from '../../core/models/transaction.model';
-import { User } from '../../core/models/user-data.model';
 
 @Component({
   selector: 'app-dashboard',
@@ -48,50 +47,41 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     const userId = localStorage.getItem("id");
-    // let user:User;
-    console.log(userId);
     if (userId) {
-      let amt = this.accountService.getBalance(userId);
-      this.accountService.getBalance(userId).subscribe({
-      next: (accountsData) => {
-        console.log("Received accounts data:", accountsData); // Log full response
-        // Ensure accountBalances and the first balance exist
-        if (accountsData && accountsData.balances && accountsData.balances.length > 0) {
-          const firstAccountBalance = accountsData.balances[0];
-          console.log("First Account Balance:", firstAccountBalance); // Log the first account balance
-          
-          // Directly set the balance first, then animate it
-          this.animatedBalance = firstAccountBalance;  // Set the balance directly
-          this.animateValue((v) => (this.animatedBalance = v), 0, firstAccountBalance); // Animate after setting the balance
-        } else {
-          console.error("No account balances found.");
-        }
+      this.account$ = this.accountService.getAccount(userId);
+      this.isStatsLoading = true;
+      this.isBalanceLoaded = false;
 
-        this.isBalanceLoaded = true;
-      },
-      error: (err) => {
-        console.error('Error fetching account data:', err);
-        this.isBalanceLoaded = true;
-      }
-    });
+      // Use forkJoin to sync the primary data loading
+      const balance$ = this.accountService.getBalance(userId);
+      const transactions$ = this.accountService.getTransactions(userId);
 
-    let accountsData = localStorage.getItem("")
-      // Fetch transactions and compute totals for the quick-stats
-      this.accountService.getTransactions(userId).subscribe({
-        next: (txns) => {
-          this.hasTransactions = !!txns && txns.length > 0;
-          this.computeTotals(txns);
-          this.isStatsLoading = false;
-        },
-        error: () => {
-          // keep totals at zero on error
-          this.isStatsLoading = false;
-        }
+      import('rxjs').then(({ forkJoin }) => {
+        forkJoin({
+          balance: balance$,
+          transactions: transactions$
+        }).subscribe({
+          next: ({ balance, transactions }) => {
+            // Handle balance
+            if (balance && balance.balances && balance.balances.length > 0) {
+              const firstAccountBalance = balance.balances[0];
+              this.animatedBalance = firstAccountBalance;
+              this.animateValue((v) => (this.animatedBalance = v), 0, firstAccountBalance);
+            }
+            this.isBalanceLoaded = true;
+
+            // Handle transactions
+            this.hasTransactions = !!transactions && transactions.length > 0;
+            this.computeTotals(transactions);
+            this.isStatsLoading = false;
+          },
+          error: (err) => {
+            console.error('Error fetching dashboard data:', err);
+            this.isBalanceLoaded = true;
+            this.isStatsLoading = false;
+          }
+        });
       });
-
-      // quick actions load instantly for now but the flag lets us
-      // show skeletons without fake delays if needed.
-      this.isActionsLoading = false;
     }
   }
 
@@ -176,7 +166,7 @@ export class DashboardComponent implements OnInit {
     if (!acc) return;
     try { navigator.clipboard.writeText(acc); } catch (e) { /* ignore */ }
     // show a small toast
-    try { const snack = (window as any).ng?.getInjector?.() } catch {}
+    try { const snack = (window as any).ng?.getInjector?.() } catch { }
   }
 
   logout(): void {
