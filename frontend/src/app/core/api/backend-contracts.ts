@@ -37,8 +37,12 @@ export interface ApiUserSignUpRequest {
 export interface ApiUserSuccessLoginOrSignUpDto {
   id: number;
   token: string;
-  accountBalance: number[];
-  accountNumbers: number[];
+  // Legacy/new frontend naming
+  accountBalance?: number[];
+  accountNumbers?: number[];
+  // Current backend naming
+  balances?: number[];
+  accounts?: number[];
 }
 
 // ---------------------------
@@ -119,4 +123,3 @@ export interface LegacyTransactionDto {
   otherPersonAccountNumber: number;
   transactionStatus: string;
 }
-

@@ -1,6 +1,6 @@
 <div class="page-bg">
   <div class="card-wrapper">
-    <mat-card *ngIf="!showAccountSelection" class="split-card">
+    <mat-card class="split-card">
       <div class="blue-side">
         <div class="blue-content">
           <div class="logo-row">
@@ -24,8 +24,8 @@
             <div class="feat">
               <div class="feat-icon"><mat-icon>security</mat-icon></div>
               <div>
-                <div class="feat-title">Multiple Account Types</div>
-                <div class="feat-desc">Choose from savings or current account options</div>
+                <div class="feat-title">Fully Encrypted</div>
+                <div class="feat-desc">Your account details and data stay protected</div>
               </div>
             </div>
             <div class="feat">
@@ -124,38 +124,12 @@
             </div>
           </div>
 
-          <div class="acct-types-section">
-            <label class="lbl">SELECT ACCOUNT TYPE</label>
-            <p class="section-sub">Choose the type of account you want to open</p>
-
-            <div class="acct-grid">
-              <div
-                *ngFor="let type of accountTypes"
-                class="acct-type-card"
-                [class.selected]="isAccountTypeSelected(type.value)"
-                [class.disabled]="!canSelectMore() && !isAccountTypeSelected(type.value)"
-                (click)="toggleAccountType(type.value)"
-              >
-                <mat-icon class="acct-type-icon">{{ type.icon }}</mat-icon>
-                <div class="acct-type-info">
-                  <div class="acct-type-label">{{ type.label }}</div>
-                  <div class="acct-type-desc">{{ type.description }}</div>
-                </div>
-                <mat-icon class="check-icon" *ngIf="isAccountTypeSelected(type.value)">check_circle</mat-icon>
-              </div>
-            </div>
-
-            <div class="sel-count" *ngIf="selectedAccountTypes.length > 0">
-              {{ selectedAccountTypes.length }} of 1 selected
-            </div>
-          </div>
-
           <button
             mat-flat-button
             color="primary"
             class="submit-btn"
             type="submit"
-            [disabled]="signupForm.invalid || selectedAccountTypes.length === 0 || (isLoading$ | async)"
+            [disabled]="signupForm.invalid || (isLoading$ | async)"
           >
             <mat-spinner diameter="20" *ngIf="isLoading$ | async; else signupText" class="white-spinner"></mat-spinner>
             <ng-template #signupText>Sign Up Now</ng-template>
@@ -167,33 +141,6 @@
           </div>
         </form>
       </div>
-    </mat-card>
-
-    <mat-card *ngIf="showAccountSelection" class="select-card">
-      <mat-card-content>
-        <h3 class="form-heading">Select Account</h3>
-        <p class="form-sub">You have multiple accounts. Please select one to continue.</p>
-
-        <div class="accounts-list">
-          <div *ngFor="let account of signupResponse?.accountNumbers; let i = index">
-            <mat-card
-              class="account-card"
-              (click)="proceedWithAccount(signupResponse!.accountNumbers[i], signupResponse!.accountBalance[i])"
-            >
-              <mat-card-content class="account-body">
-                <div class="acct-info">
-                  <mat-icon color="primary">account_balance</mat-icon>
-                  <div>
-                    <div class="acct-num">{{ getAccountLabel(i) }}</div>
-                    <div class="acct-bal">{{ getFormattedBalance(i) }}</div>
-                  </div>
-                </div>
-                <button mat-raised-button color="primary" class="sel-btn">Select</button>
-              </mat-card-content>
-            </mat-card>
-          </div>
-        </div>
-      </mat-card-content>
     </mat-card>
   </div>
 </div>

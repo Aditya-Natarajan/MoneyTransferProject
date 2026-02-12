@@ -1,9 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { AccountService } from '../../services/account.service';
-import { AuthService } from '../../services/auth.service';
 import { Account } from '../../core/models/account.model';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
+import { takeUntil, tap } from 'rxjs/operators';
+import { ApiAccountSuccessCreation } from '../../core/api/backend-contracts';
 import { Transaction, TransactionType, TransactionStatus } from '../../core/models/transaction.model';
 
 @Component({
@@ -12,8 +15,12 @@ import { Transaction, TransactionType, TransactionStatus } from '../../core/mode
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, OnDestroy {
   account$: Observable<Account> | undefined;
+  addAccountForm: FormGroup;
+  accountTypeOptions: string[] = ['SAVINGS', 'CURRENT'];
+  showAddAccountForm = false;
+  isCreatingAccount = false;
   // balance stream is converted to an animated UI value to keep
   // business data intact while providing a richer visual.
   animatedBalance = 0;
@@ -38,31 +45,51 @@ export class DashboardComponent implements OnInit {
   // Mocked unread count for notification bell – logic unchanged,
   // just surfaced as a property for animation/styling.
   unreadCount = 3;
+  currentUserId: number | null = null;
+  currentHolderName = 'User';
+  private destroyed$ = new Subject<void>();
 
   constructor(
     private accountService: AccountService,
-    private authService: AuthService,
-    private router: Router
-  ) { }
+    private router: Router,
+    private fb: FormBuilder,
+    private snackBar: MatSnackBar
+  ) {
+    this.addAccountForm = this.fb.group({
+      accountType: ['SAVINGS', Validators.required]
+    });
+  }
 
   ngOnInit(): void {
     const userId = localStorage.getItem("id");
     if (userId) {
-      this.account$ = this.accountService.getAccount(userId);
-      this.isStatsLoading = true;
-      this.isBalanceLoaded = false;
+      this.currentUserId = Number(userId);
+      this.account$ = this.accountService.getAccount(userId).pipe(
+        tap((account) => {
+          if (account?.holderName) {
+            this.currentHolderName = account.holderName;
+          }
+        })
+      );
+      this.loadDashboardData(userId);
+    }
+  }
 
-      // Use forkJoin to sync the primary data loading
-      const balance$ = this.accountService.getBalance(userId);
-      const transactions$ = this.accountService.getTransactions(userId);
+  private loadDashboardData(userId: string): void {
+    this.isStatsLoading = true;
+    this.isBalanceLoaded = false;
 
-      import('rxjs').then(({ forkJoin }) => {
-        forkJoin({
-          balance: balance$,
-          transactions: transactions$
-        }).subscribe({
+    const balance$ = this.accountService.getBalance(userId);
+    const transactions$ = this.accountService.getTransactions(userId);
+
+    import('rxjs').then(({ forkJoin }) => {
+      forkJoin({
+        balance: balance$,
+        transactions: transactions$
+      })
+        .pipe(takeUntil(this.destroyed$))
+        .subscribe({
           next: ({ balance, transactions }) => {
-            // Handle balance
             if (balance && balance.balances && balance.balances.length > 0) {
               const firstAccountBalance = balance.balances[0];
               this.animatedBalance = firstAccountBalance;
@@ -70,7 +97,6 @@ export class DashboardComponent implements OnInit {
             }
             this.isBalanceLoaded = true;
 
-            // Handle transactions
             this.hasTransactions = !!transactions && transactions.length > 0;
             this.computeTotals(transactions);
             this.isStatsLoading = false;
@@ -81,8 +107,7 @@ export class DashboardComponent implements OnInit {
             this.isStatsLoading = false;
           }
         });
-      });
-    }
+    });
   }
 
   private computeTotals(transactions: Transaction[]): void {
@@ -169,11 +194,77 @@ export class DashboardComponent implements OnInit {
     try { const snack = (window as any).ng?.getInjector?.() } catch { }
   }
 
-  logout(): void {
-    this.authService.logout();
+  toggleAddAccountForm(): void {
+    this.showAddAccountForm = !this.showAddAccountForm;
+    if (!this.showAddAccountForm) {
+      this.addAccountForm.reset({ accountType: 'SAVINGS' });
+    }
+  }
+
+  createAccount(): void {
+    if (this.addAccountForm.invalid) {
+      this.addAccountForm.markAllAsTouched();
+      return;
+    }
+
+    if (!this.currentUserId) {
+      this.snackBar.open('User session not found. Please log in again.', 'Close', {
+        duration: 3000,
+        panelClass: ['error-snackbar']
+      });
+      return;
+    }
+
+    this.isCreatingAccount = true;
+    const payload = {
+      accountHolderName: this.currentHolderName || 'User',
+      accountType: this.addAccountForm.value.accountType,
+      userId: this.currentUserId
+    };
+
+    this.accountService
+      .createAccount(payload)
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe({
+        next: (res) => {
+          this.isCreatingAccount = false;
+          this.showAddAccountForm = false;
+          this.addAccountForm.reset({ accountType: 'SAVINGS' });
+
+          const createdAccountNumber = this.getCreatedAccountNumber(res);
+          const successMessage = createdAccountNumber
+            ? `Account created successfully: ${createdAccountNumber}`
+            : 'Account created successfully';
+
+          this.snackBar.open(successMessage, 'Close', {
+            duration: 3500,
+            panelClass: ['success-snackbar']
+          });
+        },
+        error: (err) => {
+          this.isCreatingAccount = false;
+          const message = err?.error?.message || err?.message || 'Unable to create account';
+          this.snackBar.open('Account creation failed: ' + message, 'Close', {
+            duration: 3500,
+            panelClass: ['error-snackbar']
+          });
+        }
+      });
+  }
+
+  private getCreatedAccountNumber(res: ApiAccountSuccessCreation): number | null {
+    if (res && Array.isArray(res.accountNumbers) && res.accountNumbers.length > 0) {
+      return res.accountNumbers[0];
+    }
+    return null;
   }
 
   navigateTo(path: string): void {
     this.router.navigate([path]);
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed$.next();
+    this.destroyed$.complete();
   }
 }
